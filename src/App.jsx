@@ -6,7 +6,13 @@ import Reservations from './pages/Reservations'
 
 function App() {
   const [page, setPage] = useState('Dashboard')
-  const [reservations, setReservations] = useState([])
+  const [reservations, setReservations] = useState([
+    { id: 1, name: 'Tan Wei Ming', date: '2026-12-04', time: '12:30', guests: 4, status: 'Confirmed' },
+    { id: 2, name: 'Sarah Lim', date: '2026-12-05', time: '19:00', guests: 2, status: 'Pending' },
+    { id: 3, name: 'Ahmad Rizal', date: '2026-12-06', time: '18:30', guests: 6, status: 'Pending' },
+    { id: 4, name: 'Priya Nair', date: '2026-12-07', time: '20:00', guests: 3, status: 'Cancelled' },
+  ])
+
 
   function addReservation(newReservation) {
     setReservations([...reservations, newReservation])

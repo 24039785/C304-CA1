@@ -19,7 +19,8 @@ function Booking({ onAddReservation }) {
       name: name,
       date: date,
       time: time,
-      guests: guests
+      guests: Number(guests),
+      status: 'Pending'
     }
 
     onAddReservation(newReservation)
