@@ -1,39 +1,50 @@
 import { useState } from 'react'
 
-function Booking({ onAddReservation }) {
-  const [name, setName] = useState('')
-  const [date, setDate] = useState('')
-  const [time, setTime] = useState('')
-  const [guests, setGuests] = useState('')
+function Booking({
+  reservation,
+  onAddReservation,
+  onUpdateReservation,
+  onCancelEdit
+}) {
+  const [name, setName] = useState(reservation ? reservation.name : '')
+  const [date, setDate] = useState(reservation ? reservation.date : '')
+  const [time, setTime] = useState(reservation ? reservation.time : '')
+  const [guests, setGuests] = useState(reservation ? reservation.guests : '')
 
   function handleSubmit(event) {
     event.preventDefault()
 
-    if (!name || !date || !time || !guests) {
+    if (!name.trim() || !date || !time || !guests) {
       alert('Please fill in all fields.')
       return
     }
 
-    const newReservation = {
-      id: Date.now(),
-      name: name,
+    if (Number(guests) < 1) {
+      alert('Number of guests must be at least 1.')
+      return
+    }
+
+    const bookingData = {
+      id: reservation ? reservation.id : Date.now(),
+      name: name.trim(),
       date: date,
       time: time,
       guests: Number(guests),
-      status: 'Pending'
+      status: reservation ? reservation.status : 'Pending'
     }
 
-    onAddReservation(newReservation)
-
-    setName('')
-    setDate('')
-    setTime('')
-    setGuests('')
+    if (reservation) {
+      onUpdateReservation(bookingData)
+      alert('Reservation updated successfully.')
+    } else {
+      onAddReservation(bookingData)
+      alert('Reservation created successfully.')
+    }
   }
 
   return (
     <div>
-      <h2>Make a Booking</h2>
+      <h2>{reservation ? 'Edit Reservation' : 'Make a Booking'}</h2>
 
       <form onSubmit={handleSubmit}>
         <label>Customer Name</label>
@@ -64,10 +75,19 @@ function Booking({ onAddReservation }) {
           onChange={(event) => setGuests(event.target.value)}
         />
 
-        <button type="submit">Submit Booking</button>
+        <button type="submit">
+          {reservation ? 'Save Changes' : 'Submit Booking'}
+        </button>
+
+        {reservation && (
+          <button type="button" onClick={onCancelEdit}>
+            Cancel Editing
+          </button>
+        )}
       </form>
     </div>
   )
 }
 
 export default Booking
+

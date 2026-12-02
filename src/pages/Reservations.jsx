@@ -2,16 +2,21 @@ import { useState } from 'react'
 
 const STATUSES = ['All', 'Pending', 'Confirmed', 'Cancelled']
 
-function Reservations({ reservations }) {
+function Reservations({
+  reservations,
+  onEdit,
+  onCancel,
+  onUpdateStatus
+}) {
   const [statusFilter, setStatusFilter] = useState('All')
 
-  // Number shown in brackets on each tab
+  // Number shown
   function countFor(status) {
     if (status === 'All') return reservations.length
     return reservations.filter((r) => r.status === status).length
   }
 
-  // The list that actually gets displayed
+  //List displayed
   const visibleReservations = reservations.filter(
     (r) => statusFilter === 'All' || r.status === statusFilter
   )
@@ -47,6 +52,33 @@ function Reservations({ reservations }) {
               <span className={`badge ${reservation.status.toLowerCase()}`}>
                 {reservation.status}
               </span>
+
+              <div>
+                <button
+                  onClick={() => onEdit(reservation)}
+                  disabled={reservation.status === 'Cancelled'}
+                >
+                  Edit
+                </button>
+
+                <button
+                  onClick={() => onCancel(reservation.id)}
+                  disabled={reservation.status === 'Cancelled'}
+                >
+                  Cancel Reservation
+                </button>
+
+                <select
+                  value={reservation.status}
+                  onChange={(event) =>
+                    onUpdateStatus(reservation.id, event.target.value)
+                  }
+                >
+                  <option value="Pending">Pending</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
             </li>
           ))}
         </ul>
