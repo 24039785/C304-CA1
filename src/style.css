@@ -91,3 +91,11 @@ li {
 .badge.confirmed { background: #d4edda; color: #155724; }
 /* Give cancelled reservations a red badge. */
 .badge.cancelled { background: #f8d7da; color: #721c24; }
+
+.time-select {
+  display: block;
+  width: 250px;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
