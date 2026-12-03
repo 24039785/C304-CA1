@@ -1,12 +1,20 @@
+// Import the React state hook for managing component data.
 import { useState } from 'react'
+// Import the navigation bar component.
 import Navbar from './components/Navbar'
+// Import the dashboard page component.
 import Dashboard from './pages/Dashboard'
+// Import the booking form page component.
 import Booking from './pages/Booking'
+// Import the reservation list page component.
 import Reservations from './pages/Reservations'
 
+// Define the top-level application component.
 function App() {
+  // Track which page is currently visible.
   const [page, setPage] = useState('Dashboard')
 
+  // Store the initial reservation records in application state.
   const [reservations, setReservations] = useState([
     { id: 1, name: 'Tan Wei Ming', date: '2026-12-04', time: '12:30', guests: 4, status: 'Confirmed' },
     { id: 2, name: 'Sarah Lim', date: '2026-12-05', time: '19:00', guests: 2, status: 'Pending' },
@@ -14,13 +22,16 @@ function App() {
     { id: 4, name: 'Priya Nair', date: '2026-12-07', time: '20:00', guests: 3, status: 'Cancelled' },
   ])
 
+  // Track the reservation selected for editing, or null in create mode.
   const [editingReservation, setEditingReservation] = useState(null)
 
+  // Add a new reservation and switch to the reservation list.
   function addReservation(newReservation) {
     setReservations([...reservations, newReservation])
     setPage('Reservations')
   }
 
+  // Replace an existing reservation with the submitted updated data.
   function updateReservation(updatedReservation) {
     setReservations(
       reservations.map((reservation) =>
@@ -34,11 +45,13 @@ function App() {
     setPage('Reservations')
   }
 
+  // Select a reservation and open the booking form in edit mode.
   function editReservation(reservation) {
     setEditingReservation(reservation)
     setPage('Booking')
   }
 
+  // Mark one reservation as cancelled without removing it.
   function cancelReservation(id) {
     setReservations(
       reservations.map((reservation) =>
@@ -49,6 +62,7 @@ function App() {
     )
   }
 
+  // Update the selected reservation to a new status.
   function updateStatus(id, newStatus) {
     setReservations(
       reservations.map((reservation) =>
@@ -59,22 +73,28 @@ function App() {
     )
   }
 
+  // Exit edit mode and return to the reservation list.
   function cancelEditing() {
     setEditingReservation(null)
     setPage('Reservations')
   }
 
+  // Navigate to a page while clearing any active edit state.
   function navigateTo(newPage) {
     setEditingReservation(null)
     setPage(newPage)
   }
 
+  // Render the application layout and the active page.
   return (
     <div>
+      {/* Display the system title. */}
       <h1>Restaurant Reservation System</h1>
 
+      {/* Render navigation and pass the page navigation handler. */}
       <Navbar page={page} setPage={navigateTo} />
 
+      {/* Render the dashboard only while the Dashboard page is active. */}
       {page === 'Dashboard' && (
         <Dashboard
           reservations={reservations}
@@ -82,6 +102,7 @@ function App() {
         />
       )}
 
+      {/* Render the booking form for creating or editing reservations. */}
       {page === 'Booking' && (
         <Booking
           reservation={editingReservation}
@@ -91,6 +112,7 @@ function App() {
         />
       )}
 
+      {/* Render the reservation list while the Reservations page is active. */}
       {page === 'Reservations' && (
         <Reservations
           reservations={reservations}
@@ -103,4 +125,5 @@ function App() {
   )
 }
 
+// Export App as the default component for use in main.jsx.
 export default App

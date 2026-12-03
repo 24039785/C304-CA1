@@ -1,3 +1,4 @@
+/* Reset page spacing and define the global font and base page colors. */
 body {
   margin: 0;
   padding: 20px;
@@ -6,16 +7,19 @@ body {
   color: #222;
 }
 
+/* Apply the heading color. */
 h1 {
   color: #333;
 }
 
+/* Lay navigation buttons out in a horizontal row with spacing. */
 nav {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
 }
 
+/* Define the default appearance and spacing for buttons. */
 button {
   padding: 10px 15px;
   background-color: #333;
@@ -24,10 +28,12 @@ button {
   cursor: pointer;
 }
 
+/* Brighten buttons when the pointer is over them. */
 button:hover {
   background-color: #555;
 }
 
+/* Make text inputs full-width within their container and add vertical spacing. */
 input {
   display: block;
   width: 250px;
@@ -36,14 +42,17 @@ input {
   margin-bottom: 15px;
 }
 
+/* Add space above each form. */
 form {
   margin-top: 20px;
 }
 
+/* Add vertical spacing below each list item. */
 li {
   margin-bottom: 10px;
 }
 
+/* Arrange status filter tabs horizontally and allow wrapping. */
 .tabs {
   display: flex;
   gap: 8px;
@@ -51,20 +60,24 @@ li {
   margin-bottom: 15px;
 }
 
+/* Define the inactive tab appearance. */
 .tab {
   background-color: #e5e5e5;
   color: #333;
 }
 
+/* Lighten inactive tabs on hover. */
 .tab:hover {
   background-color: #d0d0d0;
 }
 
+/* Highlight the currently active status tab. */
 .tab.active {
   background-color: #333;
   color: white;
 }
 
+/* Define the shared shape and typography of status badges. */
 .badge {
   padding: 4px 10px;
   border-radius: 12px;
@@ -72,6 +85,9 @@ li {
   font-weight: bold;
 }
 
+/* Give pending reservations a yellow badge. */
 .badge.pending { background: #fff3cd; color: #856404; }
+/* Give confirmed reservations a green badge. */
 .badge.confirmed { background: #d4edda; color: #155724; }
+/* Give cancelled reservations a red badge. */
 .badge.cancelled { background: #f8d7da; color: #721c24; }
