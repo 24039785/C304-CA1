@@ -10,7 +10,7 @@ function Booking({
   const [date, setDate] = useState(reservation ? reservation.date : '')
   const [time, setTime] = useState(reservation ? reservation.time : '')
   const [guests, setGuests] = useState(reservation ? reservation.guests : '')
-
+  const today = new Date().toLocaleDateString('en-CA');
   function handleSubmit(event) {
     event.preventDefault()
 
@@ -56,6 +56,7 @@ function Booking({
         <label>Date</label>
         <input
           type="date"
+          min={today}
           value={date}
           onChange={(event) => setDate(event.target.value)}
         />
