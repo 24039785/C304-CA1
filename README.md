@@ -45,17 +45,24 @@ This project is a web application that lets restaurant staff record and manage r
 - Form validation and feedback messages
 - Navigate between Dashboard, Booking, and Reservations pages
 
+## Validation and Feedback
+- Every field must be filled in
+- At least one guest must be specified
+- The date cannot be in the past
+- The time must be at least 2 hours from the current time
+- The time dropdown is disabled until a date is chosen, and shows "No slots available on this date" when no slot is left
+- A message is shown after a reservation is created or updated
+
 ## Page and Navigation Flow
 
 The application has three pages. App.jsx stores the current page in state and renders the matching page. The navigation bar can open any page at any time.
+
 Dashboard --(Make a Booking)--> Booking form (create mode) --(Submit)--> Reservations
 
 Reservations --(Edit)--> Booking form (edit mode) --(Save Changes)--> Reservations
                                                   --(Cancel Editing)--> Reservations
 
 Reservations --(Cancel Reservation / change status / click a status tab)--> Reservations
-
-
 
 ## Tech Stack
 
@@ -75,6 +82,7 @@ C304-CA1/
 ├── package-lock.json
 ├── vite.config.js
 ├── .gitignore
+├── README.md
 └── src/
     ├── main.jsx
     ├── App.jsx
@@ -85,6 +93,15 @@ C304-CA1/
         ├── Dashboard.jsx
         ├── Booking.jsx
         └── Reservations.jsx
+```
+
+## Component Tree
+```text
+App
+├── Navbar            props: page, setPage
+├── Dashboard         props: reservations, setPage
+├── Booking           props: reservation, onAddReservation, onUpdateReservation, onCancelEdit
+└── Reservations      props: reservations, onEdit, onCancel, onUpdateStatus
 ```
 
 ## Code Overview
@@ -185,6 +202,50 @@ Records exact npm dependency versions and package resolution information.
 ### `.gitignore`
 
 Prevents generated or local files from being committed.
+
+## Mock Data
+
+Reservation data is kept in React state and initialised in App.jsx with sample records:
+
+{ id: 1, name: 'Tan Wei Ming', date: '2026-12-04', time: '12:30', guests: 4, status: 'Confirmed' }
+
+The sample records include Confirmed, Pending, and Cancelled bookings so that every status tab and badge can be demonstrated. New bookings use Date.now() as a temporary ID. The data resets when the page is refreshed.
+
+## Planned Backend Data Entities (CA2)
+## Reservation
+- id — unique identifier (replaces Date.now())
+- name — customer name, required
+- date — booking date in YYYY-MM-DD format, cannot be in the past
+- time — booking time in HH:MM format, one of the valid 30-minute slots
+- guests — number of guests, minimum 1
+- status — Pending, Confirmed, or Cancelled
+- createdAt, updatedAt — timestamps added by the backend
+
+## User (planned with authentication)
+- id — unique identifier
+- name, email — email must be unique
+- passwordHash — hashed password, never plain text
+- role — staff or customer
+
+##Rules the Backend Must Also Enforce
+- A booking must be at least 2 hours from the current time
+- The time must be one of the valid slots
+- Cancelled bookings cannot be edited
+
+Frontend checks can be bypassed, so these rules will be validated again on the server.
+
+## Planned API Endpoints (CA2)
+- GET /api/reservations — list reservations, with optional filters such as ?status=Pending&date=2026-12-10. Returns an array of reservations.
+- GET /api/reservations/:id — get one reservation. Returns one reservation.
+- POST /api/reservations — create a reservation with status Pending. Body: { name, date, time, guests }. Returns 201 and the created reservation.
+- PUT /api/reservations/:id — edit reservation details. Body: { name, date, time, guests }. Returns the updated reservation.
+- PATCH /api/reservations/:id/status — confirm, cancel, or reset a status. Body: { status }. Returns the updated reservation.
+- GET /api/slots?date=2026-12-10 — get the available time slots for a date, applying the 2-hour rule. Returns an array such as ["16:30", "17:00"].
+- POST /api/auth/register (planned) — register a user. Body: { name, email, password }.
+- POST /api/auth/login (planned) — log in. Body: { email, password }. Returns a token.
+
+Cancelling is a status change (PATCH with status: "Cancelled"), so a cancelled booking stays on record.
+
 
 ## Running the Project
 
