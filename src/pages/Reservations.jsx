@@ -64,6 +64,14 @@ function Reservations({
                 {reservation.status}
               </span>
 
+              {/* Show contact details and special requests when provided. */}
+              {(reservation.phone || reservation.notes) && (
+                <div className="reservation-extra">
+                  {reservation.phone && <div>Phone: {reservation.phone}</div>}
+                  {reservation.notes && <div>Requests: {reservation.notes}</div>}
+                </div>
+              )}
+
               {/* Render the actions available for this reservation. */}
               <div>
                 {/* Open the selected reservation in edit mode. */}

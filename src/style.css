@@ -153,3 +153,36 @@ li {
   color: #666;
   font-size: 14px;
 }
+
+/* Style the special requests box to match the text inputs. */
+.notes-field {
+  display: block;
+  width: 250px;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 4px;
+  font-family: inherit;
+  box-sizing: content-box;
+  resize: vertical;
+}
+
+/* Dim the character counter under the special requests box. */
+.char-count {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Show validation errors in red directly under the field. */
+.field-error {
+  color: #dc3545;
+  font-size: 14px;
+  margin: -10px 0 15px;
+}
+
+/* Show extra reservation details in a dimmer smaller style. */
+.reservation-extra {
+  color: #666;
+  font-size: 14px;
+  margin-top: 6px;
+}

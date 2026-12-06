@@ -23,12 +23,12 @@ function App() {
 
   // Store the initial reservation records in application state.
   const [reservations, setReservations] = useState([
-    { id: 1, name: 'Tan Wei Ming', date: dateFromToday(0), time: '21:00', guests: 4, status: 'Confirmed' },
-    { id: 2, name: 'Sarah Lim', date: dateFromToday(0), time: '19:30', guests: 2, status: 'Pending' },
-    { id: 3, name: 'Ahmad Rizal', date: dateFromToday(1), time: '18:30', guests: 6, status: 'Pending' },
-    { id: 4, name: 'Priya Nair', date: dateFromToday(2), time: '20:00', guests: 3, status: 'Cancelled' },
-    { id: 5, name: 'David Koh', date: dateFromToday(3), time: '12:30', guests: 5, status: 'Confirmed' },
-    { id: 6, name: 'Nurul Aini', date: dateFromToday(-1), time: '19:00', guests: 2, status: 'Confirmed' },
+    { id: 1, name: 'Tan Wei Ming', date: dateFromToday(0), time: '21:00', guests: 4, status: 'Confirmed', phone: '+65 9123 4567', notes: 'Birthday cake will be brought by the guest.' },
+    { id: 2, name: 'Sarah Lim', date: dateFromToday(0), time: '19:30', guests: 2, status: 'Pending', phone: '+65 8234 5678', notes: 'Quiet table if possible.' },
+    { id: 3, name: 'Ahmad Rizal', date: dateFromToday(1), time: '18:30', guests: 6, status: 'Pending', phone: '+65 9345 6789', notes: 'Two guests need a high chair.' },
+    { id: 4, name: 'Priya Nair', date: dateFromToday(2), time: '20:00', guests: 3, status: 'Cancelled', phone: '+65 8456 7890', notes: '' },
+    { id: 5, name: 'David Koh', date: dateFromToday(3), time: '12:30', guests: 5, status: 'Confirmed', phone: '+65 9567 8901', notes: 'Nut allergy for one guest.' },
+    { id: 6, name: 'Nurul Aini', date: dateFromToday(-1), time: '19:00', guests: 2, status: 'Confirmed', phone: '+65 8678 9012', notes: '' },
   ])
 
   // Track the reservation selected for editing, or null in create mode.

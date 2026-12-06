@@ -13,6 +13,15 @@ for (let hour = OPEN_HOUR; hour <= CLOSE_HOUR; hour++) {
   if (hour < CLOSE_HOUR) ALL_SLOTS.push(`${hh}:30`)
 }
 
+// Set the maximum length of the special requests note.
+const MAX_NOTES_LENGTH = 200
+
+// Accept an optional + followed by 8 to 15 digits (spaces and dashes are ignored).
+function isValidPhone(value) {
+  const cleaned = value.replace(/[\s-]/g, '')
+  return /^\+?[0-9]{8,15}$/.test(cleaned)
+}
+
 // Define the booking form component and accept create/edit callbacks.
 function Booking({
   reservation,
@@ -28,6 +37,12 @@ function Booking({
   const [time, setTime] = useState(reservation ? reservation.time : '')
   // Initialize guest count state from the edited reservation or an empty value.
   const [guests, setGuests] = useState(reservation ? reservation.guests : '')
+  // Initialize phone state from the edited reservation or an empty value.
+  const [phone, setPhone] = useState(reservation ? reservation.phone || '' : '')
+  // Initialize special requests state from the edited reservation or an empty value.
+  const [notes, setNotes] = useState(reservation ? reservation.notes || '' : '')
+  // Store the phone error message shown under the phone field.
+  const [phoneError, setPhoneError] = useState('')
   // Set how many hours of notice are required before a booking.
   const MIN_NOTICE_HOURS = 2
   // Calculate the earliest moment a new booking is allowed (now + 2 hours).
@@ -36,6 +51,8 @@ function Booking({
   const minDate = earliest.toLocaleDateString('en-CA')
   // Get the earliest allowed time in HH:MM format, used when booking on the earliest date.
   const minTime = earliest.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+
+
   // Return only the time slots that are allowed for the given date.
   function getAvailableSlots(dateStr) {
     // Offer nothing until a date is chosen.
@@ -81,6 +98,12 @@ function Booking({
       return
     }
 
+    // Require a phone number in a valid format and show the error under the field.
+    if (!isValidPhone(phone)) {
+      setPhoneError('Enter a valid phone number (8 to 15 digits, e.g. +65 9123 4567).')
+      return
+    }
+
     // Check whether this is a new booking or the date/time was changed while editing.
     const dateTimeChanged =
       !reservation || date !== reservation.date || time !== reservation.time
@@ -106,6 +129,8 @@ function Booking({
       date: date,
       time: time,
       guests: Number(guests),
+      phone: phone.trim(),
+      notes: notes.trim(),
       status: reservation ? reservation.status : 'Pending'
     }
 
@@ -144,7 +169,9 @@ function Booking({
         />
 
         {/* Label and choose a time from the allowed slots only. */}
-        <label>Time</label>
+        <label>
+          Time<small className="field-hint">(Bookings must be made at least 2 hours in advance, between 10:00 and 22:00)</small>
+        </label>
         <select
           className="time-select"
           value={time}
@@ -166,8 +193,6 @@ function Booking({
           ))}
         </select>
 
-        {/* Tell the user the booking rule. */}
-        <small>Bookings must be made at least 2 hours in advance, between 10:00 and 22:00.</small>
 
         {/* Label and collect a positive guest count. */}
         <label>Number of Guests</label>
@@ -177,6 +202,31 @@ function Booking({
           value={guests}
           onChange={(event) => setGuests(event.target.value)}
         />
+
+        {/* Label and collect a contact phone number, with an inline error message. */}
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          placeholder="e.g. +65 9123 4567"
+          value={phone}
+          onChange={(event) => {
+            setPhone(event.target.value)
+            setPhoneError('')
+          }}
+        />
+        {phoneError && <p className="field-error">{phoneError}</p>}
+
+        {/* Label and collect optional special requests, with a character counter. */}
+        <label>Special Requests (optional)</label>
+        <textarea
+          className="notes-field"
+          rows="3"
+          maxLength={MAX_NOTES_LENGTH}
+          placeholder="e.g. allergies, high chair, window seat"
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
+        />
+        <div className="char-count">{notes.length}/{MAX_NOTES_LENGTH}</div>
 
         {/* Submit the form using either create or edit button text. */}
         <button type="submit">
