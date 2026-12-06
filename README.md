@@ -40,7 +40,9 @@ This project is a web application that lets restaurant staff record and manage r
 
 ## Features
 
-- Dashboard with the total number of reservations
+- Dashboard with summary cards for total reservations, today's bookings, pending approvals, and cancelled bookings
+- Dashboard list of the next five upcoming bookings, with colour-coded status badges
+- Dashboard quick actions to make a booking or view all reservations
 - Create reservations with name, date, time, and guest count
 - Choose the booking time from a dropdown of 30-minute slots between 10:00 and 22:00
 - Bookings must be made at least 2 hours in advance, and past dates cannot be selected
@@ -66,6 +68,8 @@ This project is a web application that lets restaurant staff record and manage r
 The application has three pages. App.jsx stores the current page in state and renders the matching page. The navigation bar can open any page at any time.
 
 Dashboard --(Make a Booking)--> Booking form (create mode) --(Submit)--> Reservations
+
+Dashboard --(View All Reservations)--> Reservations
 
 Reservations --(Edit)--> Booking form (edit mode) --(Save Changes)--> Reservations
                                                   --(Cancel Editing)--> Reservations
@@ -141,6 +145,7 @@ The top-level component and main source of application state.
 - `updateStatus()` changes it to another selected status
 - `cancelEditing()` leaves edit mode and returns to the Reservations page
 - `navigateTo()` changes pages and clears edit state
+- `dateFromToday()` builds a date a number of days from today, so the sample reservations always stay current
 
 Reservation data is held in React state only. Refreshing the page restores the initial sample data.
 
@@ -150,7 +155,16 @@ Renders navigation buttons for Dashboard, Make a Booking, and Reservations.
 
 ### `src/pages/Dashboard.jsx`
 
-Displays a welcome message, the total reservation count, and a button to open the booking form.
+Displays a summary of the reservations and the next bookings.
+
+- Receives `reservations` and `setPage` as props
+- Summary cards show total reservations, today's bookings (cancelled ones excluded), pending approvals, and cancelled bookings. The counts are calculated with `.filter()` and the cards are rendered from a `stats` array with `.map()`
+- `upcomingReservations` keeps bookings that are not cancelled and are still ahead of the current date and time, sorts them from earliest to latest, and shows the first five
+- Each upcoming booking shows the customer name, date or "Today", time, guest count, and a colour-coded status badge
+- An empty-state message ("No upcoming bookings.") is shown when there are none
+- Buttons open the Booking page and the Reservations page
+
+All values are calculated from the `reservations` prop on every render, so the dashboard updates automatically when a booking is created, edited, or cancelled.
 
 ### `src/pages/Booking.jsx`
 
@@ -189,7 +203,7 @@ It supports editing, cancelling, and changing the status of reservations. Cancel
 
 ### `src/style.css`
 
-Provides global body, navigation, button, form, tab, status badge, and time dropdown styles.
+Provides global body, navigation, button, form, tab, status badge, time dropdown, and dashboard card styles.
 
 ### `package.json`
 
@@ -215,9 +229,9 @@ Prevents generated or local files from being committed.
 
 Reservation data is kept in React state and initialised in App.jsx with sample records:
 
-{ id: 1, name: 'Tan Wei Ming', date: '2026-12-04', time: '12:30', guests: 4, status: 'Confirmed' }
+{ id: 1, name: 'Tan Wei Ming', date: dateFromToday(0), time: '21:00', guests: 4, status: 'Confirmed' }
 
-The sample records include Confirmed, Pending, and Cancelled bookings so that every status tab and badge can be demonstrated. New bookings use Date.now() as a temporary ID. The data resets when the page is refreshed.
+The sample records include Confirmed, Pending, and Cancelled bookings so that every status tab and badge can be demonstrated. New bookings use Date.now() as a temporary ID. The data resets when the page is refreshed. Sample dates are generated relative to today, so the Dashboard always has realistic upcoming and today's bookings.
 
 ## Planned Backend Data Entities (CA2)
 ## Reservation
@@ -260,14 +274,14 @@ Cancelling is a status change (PATCH with status: "Cancelled"), so a cancelled b
 Owns: project setup, reservation editing, cancelling and status management (App.jsx handlers and Reservations.jsx actions), documentation and styling
 
 [Sean] (GitHub: tehpenggg)
-Owns: status filter tabs with counts, booking date rule, time-slot dropdown and 2-hour notice validation (Booking.jsx)
+Owns: status filter tabs with counts, booking date rule, time-slot dropdown and 2-hour notice validation (Booking.jsx), dashboard summary cards and upcoming bookings list (Dashboard.jsx)
 
 ## Improvement Notes
 Booking time validation: the browser's date picker could be bypassed by typing a date, and a time input only warns on submit. The time input was replaced with a dropdown that lists only valid slots, and a second check was added on submit.
 
 AI Use Acknowledgement
 
-AI tools (Claude) were used to assist with the booking time-slot and 2-hour notice logic in Booking.jsx, generating mock data, and README drafting. 
+AI tools (Claude) were used to assist with the booking time-slot and 2-hour notice logic in Booking.jsx, generating mock data and style.css, and README drafting. 
 
 ## Running the Project
 
@@ -308,5 +322,4 @@ npm run preview
 - No database or API is connected
 - No authentication or persistent storage is implemented
 - Refreshing the page restores the initial sample data
-- Sample reservations use fixed dates
 - Opening hours (10:00 to 22:00) and the 30-minute slot length are constants in Booking.jsx
