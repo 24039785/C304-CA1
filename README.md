@@ -305,7 +305,7 @@ AI tools (Claude) were used to assist with the booking time-slot and 2-hour noti
 ![Booking form](screenshots/booking.png)
 
 ### Reservations with status filter
-![Reservations](screenshots/reservations_list.png)
+![Reservations](screenshots/reservation_list.png)
 
 ### Edit mode
 ![Edit mode](screenshots/edit.png)
