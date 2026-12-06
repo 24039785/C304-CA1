@@ -1,6 +1,7 @@
 # C304-CA1: Restaurant Reservation System
 
 A React and Vite restaurant reservation application for C304-CA1. It allows users to view reservations, create and edit bookings, cancel reservations, update statuses, and filter the reservation list.
+- Github repository: https://github.com/24039785/C304-CA1
 
 ## Problem Statement
 
@@ -227,7 +228,7 @@ The sample records include Confirmed, Pending, and Cancelled bookings so that ev
 - passwordHash — hashed password, never plain text
 - role — staff or customer
 
-##Rules the Backend Must Also Enforce
+## Rules the Backend Must Also Enforce
 - A booking must be at least 2 hours from the current time
 - The time must be one of the valid slots
 - Cancelled bookings cannot be edited
@@ -246,6 +247,20 @@ Frontend checks can be bypassed, so these rules will be validated again on the s
 
 Cancelling is a status change (PATCH with status: "Cancelled"), so a cancelled booking stays on record.
 
+## Teamwork Distribution and Individual Contribution
+
+[Zheng Kai] (GitHub: Blaze)
+Owns: project setup, reservation editing, cancelling and status management (App.jsx handlers and Reservations.jsx actions), documentation and styling
+
+[Sean] (GitHub: tehpenggg)
+Owns: status filter tabs with counts, booking date rule, time-slot dropdown and 2-hour notice validation (Booking.jsx)
+
+## Improvement Notes
+Booking time validation: the browser's date picker could be bypassed by typing a date, and a time input only warns on submit. The time input was replaced with a dropdown that lists only valid slots, and a second check was added on submit.
+
+AI Use Acknowledgement
+
+AI tools (Claude) were used to assist with [the booking time-slot and 2-hour notice logic in Booking.jsx, the status filter, and README drafting]. All team members have reviewed this code and can explain and modify it.
 
 ## Running the Project
 
