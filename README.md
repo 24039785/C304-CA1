@@ -2,6 +2,21 @@
 
 A React and Vite restaurant reservation application for C304-CA1. It allows users to view reservations, create and edit bookings, cancel reservations, update statuses, and filter the reservation list.
 
+## Problem Statement
+
+Small restaurants often take bookings through phone calls, messaging apps, and handwritten notes. This leads to:
+
+- Missed or duplicated bookings
+- No clear view of which bookings are confirmed, pending, or cancelled
+- Bookings made for times that have already passed or leave no time to prepare
+- Time wasted searching through messages to find one booking
+
+This project is a web application that lets restaurant staff record and manage reservations in one place.
+
+## Target Users
+- Restaurant staff or host (primary users): record bookings, confirm or cancel them, and check upcoming reservations
+- Customers (planned for CA2): make and manage their own bookings once authentication is added
+
 ## Features
 
 - Dashboard with the total number of reservations
