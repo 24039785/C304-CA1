@@ -1,5 +1,12 @@
 # C304-CA1: Restaurant Reservation System
 
+## Quick Start
+
+npm install
+npm run dev
+
+Open http://localhost:5000. Full setup details are in "Running the Project" below.
+
 A React and Vite restaurant reservation application for C304-CA1. It allows users to view reservations, create and edit bookings, cancel reservations, update statuses, and filter the reservation list.
 - Github repository: https://github.com/24039785/C304-CA1
 
@@ -260,7 +267,7 @@ Booking time validation: the browser's date picker could be bypassed by typing a
 
 AI Use Acknowledgement
 
-AI tools (Claude) were used to assist with [the booking time-slot and 2-hour notice logic in Booking.jsx, the status filter, and README drafting]. All team members have reviewed this code and can explain and modify it.
+AI tools (Claude) were used to assist with the booking time-slot and 2-hour notice logic in Booking.jsx, generating mock data, and README drafting. 
 
 ## Running the Project
 
