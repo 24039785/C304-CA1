@@ -99,3 +99,24 @@ li {
   margin-top: 5px;
   margin-bottom: 15px;
 }
+
+/* Style the list of upcoming reservations. */
+.upcoming-list {
+  list-style: none;
+  padding: 0;
+}
+
+.upcoming-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+}
+
+.upcoming-details,
+.upcoming-empty {
+  color: #666;
+  font-size: 14px;
+}
