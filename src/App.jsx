@@ -9,6 +9,13 @@ import Booking from './pages/Booking'
 // Import the reservation list page component.
 import Reservations from './pages/Reservations'
 
+// Build a YYYY-MM-DD date a number of days from today so the sample data never goes out of date.
+function dateFromToday(offset) {
+  const d = new Date()
+  d.setDate(d.getDate() + offset)
+  return d.toLocaleDateString('en-CA')
+}
+
 // Define the top-level application component.
 function App() {
   // Track which page is currently visible.
@@ -16,10 +23,12 @@ function App() {
 
   // Store the initial reservation records in application state.
   const [reservations, setReservations] = useState([
-    { id: 1, name: 'Tan Wei Ming', date: '2026-12-04', time: '12:30', guests: 4, status: 'Confirmed' },
-    { id: 2, name: 'Sarah Lim', date: '2026-12-05', time: '19:00', guests: 2, status: 'Pending' },
-    { id: 3, name: 'Ahmad Rizal', date: '2026-12-06', time: '18:30', guests: 6, status: 'Pending' },
-    { id: 4, name: 'Priya Nair', date: '2026-12-07', time: '20:00', guests: 3, status: 'Cancelled' },
+    { id: 1, name: 'Tan Wei Ming', date: dateFromToday(0), time: '21:00', guests: 4, status: 'Confirmed' },
+    { id: 2, name: 'Sarah Lim', date: dateFromToday(0), time: '19:30', guests: 2, status: 'Pending' },
+    { id: 3, name: 'Ahmad Rizal', date: dateFromToday(1), time: '18:30', guests: 6, status: 'Pending' },
+    { id: 4, name: 'Priya Nair', date: dateFromToday(2), time: '20:00', guests: 3, status: 'Cancelled' },
+    { id: 5, name: 'David Koh', date: dateFromToday(3), time: '12:30', guests: 5, status: 'Confirmed' },
+    { id: 6, name: 'Nurul Aini', date: dateFromToday(-1), time: '19:00', guests: 2, status: 'Confirmed' },
   ])
 
   // Track the reservation selected for editing, or null in create mode.

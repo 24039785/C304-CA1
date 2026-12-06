@@ -120,3 +120,36 @@ li {
   color: #666;
   font-size: 14px;
 }
+
+/* Arrange the dashboard summary cards in a responsive grid. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* Give each summary card a white box with a coloured top edge. */
+.stat-card {
+  background: white;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-top: 4px solid #333;
+}
+
+/* Colour the top edge to match the meaning of each card. */
+.stat-card.today { border-top-color: #17a2b8; }
+.stat-card.pending { border-top-color: #e0a800; }
+.stat-card.cancelled { border-top-color: #dc3545; }
+
+/* Make the statistic number large and easy to read. */
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* Style the small label under each statistic. */
+.stat-label {
+  color: #666;
+  font-size: 14px;
+}

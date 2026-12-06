@@ -5,6 +5,14 @@ function Dashboard({ reservations, setPage }) {
   const today = now.toLocaleDateString('en-CA')
   const currentTime = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
+  // Count reservations for each summary card.
+  const totalCount = reservations.length
+  const todayCount = reservations.filter(
+    (r) => r.date === today && r.status !== 'Cancelled'
+  ).length
+  const pendingCount = reservations.filter((r) => r.status === 'Pending').length
+  const cancelledCount = reservations.filter((r) => r.status === 'Cancelled').length
+
 
   // Keep the next five bookings that have not been cancelled and are still ahead of us.
   const upcomingReservations = reservations
@@ -12,6 +20,17 @@ function Dashboard({ reservations, setPage }) {
     .filter((r) => `${r.date} ${r.time}` >= `${today} ${currentTime}`)
     .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
     .slice(0, 5)
+
+
+  // Describe each summary card once so the cards can be rendered with .map.
+  const stats = [
+    { label: 'Total Reservations', value: totalCount, className: 'total' },
+    { label: "Today's Bookings", value: todayCount, className: 'today' },
+    { label: 'Pending Approval', value: pendingCount, className: 'pending' },
+    { label: 'Cancelled', value: cancelledCount, className: 'cancelled' },
+  ]
+
+
   // Render the dashboard summary, upcoming list, and quick actions.
   return (
     <div>
@@ -22,6 +41,16 @@ function Dashboard({ reservations, setPage }) {
       <p>
         Welcome to the Restaurant Reservation System.
       </p>
+
+      {/* Render one summary card for every statistic. */}
+      <div className="stats">
+        {stats.map((stat) => (
+          <div key={stat.label} className={`stat-card ${stat.className}`}>
+            <div className="stat-number">{stat.value}</div>
+            <div className="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
 
       {/* List the next upcoming bookings, or show an empty message. */}
       <h3>Upcoming Bookings</h3>
