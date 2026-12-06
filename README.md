@@ -296,6 +296,20 @@ AI Use Acknowledgement
 
 AI tools (Claude) were used to assist with the booking time-slot and 2-hour notice logic in Booking.jsx, generating mock data and style.css, and README drafting. 
 
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Booking form with time slots
+![Booking form](screenshots/booking.png)
+
+### Reservations with status filter
+![Reservations](screenshots/reservations_list.png)
+
+### Edit mode
+![Edit mode](screenshots/edit.png)
+
 ## Running the Project
 
 ### Prerequisites
