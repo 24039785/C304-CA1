@@ -18,11 +18,12 @@ Small restaurants often take bookings through phone calls, messaging apps, and h
 - No clear view of which bookings are confirmed, pending, or cancelled
 - Bookings made for times that have already passed or leave no time to prepare
 - Time wasted searching through messages to find one booking
+- Missing customer contact information or dietary/seating requests
 
 This project is a web application that lets restaurant staff record and manage reservations in one place.
 
 ## Target Users
-- Restaurant staff or host (primary users): record bookings, confirm or cancel them, and check upcoming reservations
+- Restaurant staff or host (primary users): record bookings, confirm or cancel them, and check upcoming reservations and review sepcial requests
 - Customers (planned for CA2): make and manage their own bookings once authentication is added
 
 ## User Needs
@@ -31,6 +32,7 @@ This project is a web application that lets restaurant staff record and manage r
 - Edit a booking when a customer changes their plans
 - Cancel a booking without losing its record
 - Find the bookings that need attention, such as all Pending ones
+- Validate phone numbers and recording down customer contact details/special requests
 
 ## Why a Web Application
 - It works on any device with a browser, with nothing to install
@@ -43,7 +45,7 @@ This project is a web application that lets restaurant staff record and manage r
 - Dashboard with summary cards for total reservations, today's bookings, pending approvals, and cancelled bookings
 - Dashboard list of the next five upcoming bookings, with colour-coded status badges
 - Dashboard quick actions to make a booking or view all reservations
-- Create reservations with name, date, time, and guest count
+- Create reservations with name, date, time, guest count, mobile number and special requests
 - Choose the booking time from a dropdown of 30-minute slots between 10:00 and 22:00
 - Bookings must be made at least 2 hours in advance, and past dates cannot be selected
 - Edit existing reservations
@@ -51,13 +53,16 @@ This project is a web application that lets restaurant staff record and manage r
 - Change statuses: Pending, Confirmed, or Cancelled
 - Filter reservations by status, with a live count on each tab
 - Empty-state message when no reservation matches the selected status
+- Display customer phone numbers and special requests on reservation cards when provided
 - Colour-coded status badges
 - Form validation and feedback messages
 - Navigate between Dashboard, Booking, and Reservations pages
 
 ## Validation and Feedback
-- Every field must be filled in
+- Every field must be filled in except for special requests 
 - At least one guest must be specified
+- Phone number must contain 8 to 15 digits with an optional leading `+`
+- Special requests are optional and limited to 200 characters
 - The date cannot be in the past
 - The time must be at least 2 hours from the current time
 - The time dropdown is disabled until a date is chosen, and shows "No slots available on this date" when no slot is left
@@ -174,6 +179,8 @@ Time slots and availability:
 
 - `OPEN_HOUR`, `CLOSE_HOUR`, and `ALL_SLOTS` define the bookable 30-minute slots from 10:00 to 22:00
 - `MIN_NOTICE_HOURS` sets the required notice (2 hours)
+- `MAX_NOTES_LENGTH` caps special requests at 200 characters with a live character counter
+- `isValidPhone()` strips spaces and hyphens and verifies an optional `+` followed by 8 to 15 digits
 - `earliest`, `minDate`, and `minTime` calculate the earliest moment a booking is allowed
 - `getAvailableSlots()` returns only the slots allowed for the selected date
 - `handleDateChange()` updates the date and clears the time if it is no longer an allowed slot
@@ -184,11 +191,12 @@ On submission it:
 1. Prevents the browser's normal form submission
 2. Checks that every field is filled
 3. Ensures that at least one guest is specified
-4. Checks that a new or changed date and time is at least 2 hours from now
-5. Builds a reservation object
-6. Uses Date.now() for a new reservation ID
-7. Uses Pending for new reservations and keeps the existing status when editing
-8. Calls the add or update callback supplied by App
+4. Validates the phone number format and sets an inline error (`phoneError`) if invalid
+5. Checks that a new or changed date and time is at least 2 hours from now
+6. Builds a reservation object
+7. Uses Date.now() for a new reservation ID
+8. Uses Pending for new reservations and keeps the existing status when editing
+9. Calls the add or update callback supplied by App
 
 ### `src/pages/Reservations.jsx`
 
@@ -197,13 +205,14 @@ Displays reservations and provides status filtering with `All`, `Pending`, `Conf
 - `statusFilter` stores the selected tab
 - `countFor()` calculates the number shown on each tab
 - `visibleReservations` contains only the reservations that match the selected tab
+- Displays each reservation's customer name, date, time, guest count, status badge, and (when present) phone number and special requests
 - An empty-state message is shown when no reservation matches
 
 It supports editing, cancelling, and changing the status of reservations. Cancelled reservations cannot be edited or cancelled again.
 
 ### `src/style.css`
 
-Provides global body, navigation, button, form, tab, status badge, time dropdown, and dashboard card styles.
+Provides global body, navigation, button, form, textarea, character counter, inline validation error, tab, status badge, time dropdown, reservation detail, and dashboard card styles.
 
 ### `package.json`
 
@@ -229,7 +238,7 @@ Prevents generated or local files from being committed.
 
 Reservation data is kept in React state and initialised in App.jsx with sample records:
 
-{ id: 1, name: 'Tan Wei Ming', date: dateFromToday(0), time: '21:00', guests: 4, status: 'Confirmed' }
+{ id: 1, name: 'Tan Wei Ming', date: dateFromToday(0), time: '21:00', guests: 4, status: 'Confirmed', phone: '+65 9123 4567', notes: 'Birthday cake will be brought by the guest.' }
 
 The sample records include Confirmed, Pending, and Cancelled bookings so that every status tab and badge can be demonstrated. New bookings use Date.now() as a temporary ID. The data resets when the page is refreshed. Sample dates are generated relative to today, so the Dashboard always has realistic upcoming and today's bookings.
 
@@ -240,6 +249,8 @@ The sample records include Confirmed, Pending, and Cancelled bookings so that ev
 - date — booking date in YYYY-MM-DD format, cannot be in the past
 - time — booking time in HH:MM format, one of the valid 30-minute slots
 - guests — number of guests, minimum 1
+- phone — customer contact number, required (8 to 15 digits with optional `+`)
+- notes — optional special requests, maximum 200 characters
 - status — Pending, Confirmed, or Cancelled
 - createdAt, updatedAt — timestamps added by the backend
 
@@ -252,6 +263,7 @@ The sample records include Confirmed, Pending, and Cancelled bookings so that ev
 ## Rules the Backend Must Also Enforce
 - A booking must be at least 2 hours from the current time
 - The time must be one of the valid slots
+- Phone number must match the valid format and notes must not exceed 200 characters
 - Cancelled bookings cannot be edited
 
 Frontend checks can be bypassed, so these rules will be validated again on the server.
@@ -259,8 +271,8 @@ Frontend checks can be bypassed, so these rules will be validated again on the s
 ## Planned API Endpoints (CA2)
 - GET /api/reservations — list reservations, with optional filters such as ?status=Pending&date=2026-12-10. Returns an array of reservations.
 - GET /api/reservations/:id — get one reservation. Returns one reservation.
-- POST /api/reservations — create a reservation with status Pending. Body: { name, date, time, guests }. Returns 201 and the created reservation.
-- PUT /api/reservations/:id — edit reservation details. Body: { name, date, time, guests }. Returns the updated reservation.
+- POST /api/reservations — create a reservation with status Pending. Body: { name, date, time, guests, phone, notes }. Returns 201 and the created reservation.
+- PUT /api/reservations/:id — edit reservation details. Body: { name, date, time, guests, phone, notes }. Returns the updated reservation.
 - PATCH /api/reservations/:id/status — confirm, cancel, or reset a status. Body: { status }. Returns the updated reservation.
 - GET /api/slots?date=2026-12-10 — get the available time slots for a date, applying the 2-hour rule. Returns an array such as ["16:30", "17:00"].
 - POST /api/auth/register (planned) — register a user. Body: { name, email, password }.
@@ -278,6 +290,7 @@ Owns: status filter tabs with counts, booking date rule, time-slot dropdown and 
 
 ## Improvement Notes
 Booking time validation: the browser's date picker could be bypassed by typing a date, and a time input only warns on submit. The time input was replaced with a dropdown that lists only valid slots, and a second check was added on submit.
+Contact details & special requests: added validated phone numbers (`isValidPhone`) with inline error feedback and a character-limited special requests field (`MAX_NOTES_LENGTH`) so staff can contact customers and prepare for dietary or seating needs. 
 
 AI Use Acknowledgement
 
@@ -322,4 +335,4 @@ npm run preview
 - No database or API is connected
 - No authentication or persistent storage is implemented
 - Refreshing the page restores the initial sample data
-- Opening hours (10:00 to 22:00) and the 30-minute slot length are constants in Booking.jsx
+- Opening hours (10:00 to 22:00), the 30-minute slot length, and the 200-character note limit are constants in Booking.jsx
